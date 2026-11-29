@@ -19,11 +19,6 @@ Host bitbucket.org
   HostName bitbucket.org
   IdentityFile ~/.ssh-keys/bitbucket_new
 
-Host palantir
-  User james
-  HostName 162.243.135.98
-  IdentityFile ~/.ssh-keys/palantir
-
 Host vox3
   User james
   Hostname 138.197.128.120
@@ -34,34 +29,9 @@ Host chat
   Hostname 104.236.213.222
   IdentityFile ~/.ssh-keys/chat_new
 
-Host penyo-cms
-  User james
-  Hostname 159.203.41.3
-  IdentityFile ~/.ssh-keys/penyocms
-
-Host braid-onyx
-  User james
-  IdentityFile ~/.ssh-keys/braid-onyx
-  Hostname 159.203.33.218
-
-Host munch
-  User james
-  IdentityFile ~/.ssh-keys/munch
-  Hostname 45.63.78.0
-
-Host mealsurfers
-  User james
-  IdentityFile ~/.ssh-keys/mealsurfers
-  Hostname 45.63.78.0
-
-Host sculpture
-   User james
-   identityFile ~/.ssh-keys/sculpture
-   Hostname 107.191.48.28
-
 Host spike
    User james
-   IdentityFile ~/.ssh-keys/sculpture
+   IdentityFile ~/.ssh-keys/spike
    Hostname 195.201.133.196
    ForwardAgent yes
 
@@ -72,7 +42,7 @@ Host partyserver
 
 Host gitlab.com
    User jamesnvc
-   IdentityFile ~/.ssh-keys/gitlab
+   IdentityFile ~/.ssh-keys/gitlab_new
 
 Host shodan
     Hostname 50.116.24.27
