@@ -12,7 +12,7 @@ Host *
 Host github.com
   User git
   Port 22
-  IdentityFile ~/.ssh-keys/github_new
+  IdentityFile ~/.ssh-keys/github_ed
 
 Host bitbucket.org
   User git
