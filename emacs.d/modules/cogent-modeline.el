@@ -186,18 +186,20 @@
   :group 'cogent)
 
 (defun cogent/project-relative-path ()
-  (if-let ((proj (project-current)))
+  (if-let* ((proj (project-current)))
       (concat
        (propertize
         (file-name-nondirectory
          (directory-file-name (project-root proj)))
         'face 'cogent-header-project-name)
        ": "
-       (propertize
-        (file-relative-name
-         (buffer-file-name)
-         (project-root (project-current)))
-        'face 'cogent-header-file-path))
+       (if-let* ((this-file (buffer-file-name)))
+           (propertize
+            (file-relative-name
+             this-file
+             (project-root (project-current)))
+            'face 'cogent-header-file-path)
+         (concat "👻" (buffer-name))))
     (propertize
      (or (buffer-file-name) (concat "👻" (buffer-name)))
      'face 'cogent-header-file-path)))
