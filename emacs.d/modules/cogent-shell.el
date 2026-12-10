@@ -205,8 +205,7 @@ Pre-fills the minibuffer with current Eshell input (from prompt to point)."
         (insert selection))))
 
   (add-hook 'eshell-mode-hook (lambda ()
-                                (local-set-key (kbd "C-c l") #'emacs-solo/eshell-pick-history)))
-  )
+                                (local-set-key (kbd "C-c l") #'emacs-solo/eshell-pick-history))))
 
 (use-package vterm
   :commands (vterm vterm-other-window)
