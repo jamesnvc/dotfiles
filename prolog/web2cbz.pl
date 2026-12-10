@@ -150,4 +150,8 @@ main(Args) :-
 
 % swipl -s web2cbz.pl -- --start-url 'https://swanboy.com/comic/laundry/' --next "[//a(contains(@class, 'comic-nav-next'), @href), //article/div(@class='post-content')/div(@class=entry)/p/img(@'data-orig-file')]" --xpathtest --image '//div(@id=comic)/a/img(@src)'
 
+% swipl -s web2cbz.pl -- --start-url 'https://swanboy.com/comic/sextape-and-cookiepuss-on-the-road-to-ancient-greece-3/' --next "[//a(contains(@class, 'comic-nav-next'), @href), //article/div(@class='post-content')/div(@class=entry)/p/img(@'data-orig-file')]" --image '//div(@id=comic)/a/img(@src)' --dir swanboy_2026-09-09_images
+
+% 2026-12-03 ended on https://swanboy.com/comic/girls-night-12/
+
 % swipl -o web2cbz -O -c web2cbz.pl  --stand-alone=true
