@@ -224,6 +224,25 @@
 ;;;###autoload
 (put 'cogent/header-line-format-right-align 'risky-local-variable t)
 
+(with-eval-after-load 'org-clock
+  (defun cogent/add-org-clock-current-clock-time ()
+    "Concatenate `org-mode-line-string' with the current clock's time
+    (in addition to the total logbook time for the current task)."
+    (when (org-clocking-p)
+      (with-current-buffer (marker-buffer org-clock-marker)
+        (goto-char org-clock-marker)
+        (let ((currently-clocked-time
+               (floor (org-time-convert-to-integer
+                       (time-since org-clock-start-time))
+                      60)))
+          (setq org-mode-line-string
+                (concat (format "[%s]/"
+                                (org-duration-from-minutes currently-clocked-time))
+                        org-mode-line-string))))
+      (force-mode-line-update)))
+  (advice-add 'org-clock-update-mode-line :after
+              #'cogent/add-org-clock-current-clock-time))
+
 (setq-default header-line-format
               (list
                '(:eval (cogent/project-relative-path))
