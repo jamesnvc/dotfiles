@@ -60,14 +60,14 @@
     (motion . cogent-line-evil-motion-inactive)))
 
 (defun cogent/evil-state-face ()
-  (if-let ((face (and
-                  (bound-and-true-p evil-local-mode)
-                  (assq evil-state
-                        (if (cogent-line-selected-window-active-p)
-                            cogent/evil-state-faces
-                          cogent/evil-state-faces-inactive)))))
+  (if-let* ((face (and
+                   (bound-and-true-p evil-local-mode)
+                   (assq evil-state
+                         (if (cogent-line-selected-window-active-p)
+                             cogent/evil-state-faces
+                           cogent/evil-state-faces-inactive)))))
       (cdr face)
-    cogent-line-highlight-face))
+    'cogent-line-highlight-face))
 
 (defface cogent-line-modified-face
   `((t (:foreground "#8be9fd" :background unspecified :family "PragmataPro")))
