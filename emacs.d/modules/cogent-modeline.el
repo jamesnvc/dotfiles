@@ -224,6 +224,20 @@
 ;;;###autoload
 (put 'cogent/header-line-format-right-align 'risky-local-variable t)
 
+(setq-default header-line-format
+              (list
+               '(:eval (cogent/project-relative-path))
+
+               'cogent/header-line-format-right-align
+               ;; '(:propertize " " 'display `(space :width 5))
+
+               ;; '(t erc-modified-channels-object)
+               ;; 'mode-line-misc-info
+               '(which-function-mode
+                 (which-func-mode
+                  ("" which-func-format "")))
+               "🧜‍♀️"))
+
 (with-eval-after-load 'org-clock
   (defun cogent/add-org-clock-current-clock-time ()
     "Concatenate `org-mode-line-string' with the current clock's time
@@ -242,20 +256,6 @@
       (force-mode-line-update)))
   (advice-add 'org-clock-update-mode-line :after
               #'cogent/add-org-clock-current-clock-time))
-
-(setq-default header-line-format
-              (list
-               '(:eval (cogent/project-relative-path))
-
-               'cogent/header-line-format-right-align
-               ;; '(:propertize " " 'display `(space :width 5))
-
-               ;; '(t erc-modified-channels-object)
-               ;; 'mode-line-misc-info
-               '(which-function-mode
-                 (which-func-mode
-                  ("" which-func-format "")))
-               "🧜‍♀️"))
 
 (setopt tab-bar-format
         '(;;tab-bar-format-history
