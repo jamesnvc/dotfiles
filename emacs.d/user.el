@@ -344,3 +344,10 @@ Take both changes in diff."
 (which-function-mode)
 
 (tab-bar-mode)
+
+;; for some reason the tab bar starts hidden?
+;; force it to show on all windows
+(run-with-timer
+ 0.1 nil
+ (lambda ()
+   (tab-bar--update-tab-bar-lines (frames-on-display-list))))
