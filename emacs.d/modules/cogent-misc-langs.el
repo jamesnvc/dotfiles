@@ -47,4 +47,6 @@
 
 (use-package zig-mode)
 
+(use-package cfn-mode)
+
 (provide 'cogent-misc-langs)
