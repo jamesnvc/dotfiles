@@ -29,6 +29,7 @@
   :config
   (setq-default bidi-paragraph-direction 'left-to-right)
   (setq bidi-inhibit-bpa t)
+  (setopt query-replace-show-preview 'both)
   (when (fboundp 'completion-preview-mode)
     (add-hook 'prog-mode-hook #'completion-preview-mode))
   (setopt editorconfig-mode t))
