@@ -271,13 +271,13 @@ Take both changes in diff."
         (ascii-a (string-to-char "a"))
         (ascii-z (string-to-char "z")))
     (thread-last
-      (loop for ch across text
-            collect (if (<= ascii-A ch ascii-z)
-                        (+ frak-A (- ch ascii-A)
-                           (if (< ascii-Z ch)
-                               (- ascii-Z ascii-a -1)
-                             0))
-                      ch))
+      (cl-loop for ch across text
+               collect (if (<= ascii-A ch ascii-z)
+                           (+ frak-A (- ch ascii-A)
+                              (if (< ascii-Z ch)
+                                  (- ascii-Z ascii-a -1)
+                                0))
+                         ch))
       (concatenate 'string))))
 
 (defun cogent/blackletter (text beg end)
@@ -326,6 +326,7 @@ Take both changes in diff."
 (when (not (server-running-p))
   (server-start))
 
+(tool-bar-mode -1)
 (direnv-mode)
 (auto-insert-mode)
 (pixel-scroll-precision-mode)
